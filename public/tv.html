@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>221B — Tabuleiro (TV)</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  /* Pensado para TV 1920x1080 (Samsung Tizen 2019) e leitura à distância:
+     fontes grandes, sem hover, sem toque, CSS conservador.
+     A pintura de referência é o tabuleiro em tela cheia; a interface da
+     partida entra em painéis discretos por cima, nas bordas, sem cobrir
+     a cidade. */
+  body { font-size: 22px; }
+  .tela-cheia { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0b1626; }
+  #mapa { position: absolute; top: 0; left: 0; right: 0; bottom: 0; }
+  #mapa svg.tabuleiro { width: 100%; height: 100%; display: block; border-radius: 0; }
+  .painel {
+    position: absolute; z-index: 5;
+    background: rgba(10, 22, 38, .86); color: #f3ead8;
+    border: 2px solid rgba(176, 141, 62, .8); border-radius: 14px;
+    padding: .55rem .9rem; box-shadow: 0 8px 28px rgba(0,0,0,.5);
+  }
+  .painel h2, .painel h3 { color: #e8c877; margin: 0 0 .25em; }
+  .painel-vez { top: 12px; left: 14px; max-width: 460px; }
+  .painel-dados { top: 12px; right: 14px; text-align: center; min-width: 300px; }
+  .painel-caso { left: 14px; bottom: 14px; width: 410px; }
+  .painel-log { right: 14px; bottom: 14px; width: 440px; }
+  .painel .jogador-chip { background: rgba(243,234,216,.14); border-color: rgba(201,180,138,.6); color: #f3ead8; }
+  .painel .perguntas { color: #d9c69c; }
+  .painel .log { font-size: 1rem; }
+  .painel .log div { border-bottom-color: rgba(201,180,138,.35); }
+  .painel .dados { margin: .1em 0; }
+  .painel .dados .dado-face { width: 56px; height: 56px; }
+  .painel .dados-soma { font-size: 2.6rem; color: #e8c877; }
+  .painel .dados-mais { color: #f3ead8; }
+  .vez { font-size: 1.55rem; font-weight: bold; margin: .1em 0; }
+  .caso-titulo { font-size: 1.25rem; color: #e8c877; font-weight: bold; }
+  .centro-fundo {
+    min-height: 100vh; padding: 4vh 1rem;
+    background: #0b1626 url("/tabuleiro.webp") center center / cover no-repeat;
+  }
+  .centro { max-width: 1000px; margin: 2vh auto; padding: 1rem; }
+  .centro .cartao { background: rgba(243,234,216,.96); }
+  .codigo-grande { font-size: 6.5rem; }
+  .historia { font-size: 1.7rem; }
+  button { font-size: 1.2rem; padding: .8em 1.4em; }
+  select { margin-bottom: .8rem; font-size: 1.15rem; }
+  .fim-overlay {
+    position: absolute; z-index: 6; top: 50%; left: 50%;
+    width: 860px; max-width: 92vw; margin-left: -430px; margin-top: -260px;
+    text-align: center;
+  }
+  .fim-overlay .historia { font-size: 1.35rem; text-align: left; }
+  @media (max-width: 1000px) {
+    .painel-caso, .painel-log { width: 300px; }
+    .painel-vez { max-width: 320px; }
+    .painel-dados { min-width: 220px; }
+    .fim-overlay { margin-left: -46vw; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="centro-fundo"><div class="centro"><div class="cartao">
+    <h1>🔍 221B — Investigação em Londres</h1>
+    <p>Carregando o tabuleiro…</p>
+  </div></div></div>
+</div>
+<script src="/common.js"></script>
+<script src="/board.js"></script>
+<script src="/tv.js"></script>
+</body>
+</html>
